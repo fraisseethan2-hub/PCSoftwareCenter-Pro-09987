@@ -1,3 +1,3 @@
 # Networking
 
-Software Center architectural module boundary. Responsibilities and implementation are documented and evolved independently.
+Software Center architectural boundary. This module is independently testable and must respect the documented dependency direction.

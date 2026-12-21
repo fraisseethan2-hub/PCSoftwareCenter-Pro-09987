@@ -1,3 +1,3 @@
 # cmake
 
-Planned architectural module boundary. Implementation is incremental and must be covered by tests.
+Software Center architectural boundary. This module is independently testable and must respect the documented dependency direction.
