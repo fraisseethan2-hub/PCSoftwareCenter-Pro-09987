@@ -1,0 +1,3 @@
+add_executable(SoftwareCenterTests UnitTests/VersionComparisonTests.cpp)
+target_compile_features(SoftwareCenterTests PRIVATE cxx_std_20)
+add_test(NAME SoftwareCenter.UnitTests COMMAND SoftwareCenterTests)

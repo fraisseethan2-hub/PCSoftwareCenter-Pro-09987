@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"><Fragment><Feature Id="MainFeature" Title="Software Center" Level="1"><ComponentGroupRef Id="AppFiles"/></Feature></Fragment></Wix>

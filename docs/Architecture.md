@@ -1,3 +1,5 @@
 # Architecture
 
-Win32 desktop shell, isolated application lifecycle and registry inventory source. The first repository increment establishes the native executable and Windows CI packaging. Catalog, safe package adapters, SQLite persistence, history and reports are staged for subsequent implementation; the UI does not claim those operations are available yet.
+The project uses explicit layers: Application (composition root), Core (logging, configuration, database, system, security, networking, utilities), UI (native Win32 window, navigation, controls, components, dialogs, themes and ten pages), Services (detection, version/update management, install/uninstall, catalog, sources, download, security, reporting and notifications), Models (applications, versions, updates, packages, sources, history and reports), Resources, Installer, Tests and Scripts.
+
+Dependency direction is UI → Services → Core/Models. Core and Models must not depend on UI. Package execution requires explicit user intent, validation of metadata and careful handling of privileges. Directories are architectural boundaries; their existence does not mean every feature is implemented.
