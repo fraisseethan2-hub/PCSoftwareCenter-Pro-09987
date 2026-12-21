@@ -25,11 +25,20 @@ jobs:
         run: cmake --build build --config Release --parallel
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
-      - name: Stage
+      - name: Stage executable and runtime dependencies
         shell: pwsh
         run: |-
           New-Item -ItemType Directory -Force staging | Out-Null
           Copy-Item build/Release/SoftwareCenter.exe staging/
+          if (!(Test-Path build/Release/sqlite3.dll)) {
+            throw "sqlite3.dll is missing from the build output. Refusing to package an incomplete application."
+          }
+          Copy-Item build/Release/sqlite3.dll staging/
+          if (!(Test-Path staging/sqlite3.dll)) {
+            throw "sqlite3.dll was not copied to the staging directory."
+          }
+          Write-Host "Staged files:"
+          Get-ChildItem staging | Select-Object Name, Length
       - name: Package MSI
         shell: pwsh
         run: wix build installer/Product.wxs installer/Package.wxs installer/Directories.wxs installer/Features.wxs -arch x64 -d "PublishDir=$((Resolve-Path staging).Path)" -o SoftwareCenter-Setup-x64.msi
@@ -38,4 +47,5 @@ jobs:
           name: SoftwareCenter-Windows-x64
           path: |
             staging/SoftwareCenter.exe
+            staging/sqlite3.dll
             SoftwareCenter-Setup-x64.msi
