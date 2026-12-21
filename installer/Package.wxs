@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="UTF-8"?><Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"><Fragment><ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER"><Component Guid="*"><File Source="$(var.PublishDir)\SoftwareCenter.exe" KeyPath="yes"/></Component></ComponentGroup></Fragment></Wix>
