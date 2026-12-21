@@ -1,1 +1,4 @@
-// Native Win32 resource script. Add VERSIONINFO, icons and localized string resources here.
+#include <windows.h>
+
+#define IDI_SOFTWARE_CENTER 101
+IDI_SOFTWARE_CENTER ICON "app.ico"

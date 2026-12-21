@@ -1,4 +1,0 @@
-Software Center font policy
-Primary UI font: Segoe UI (Windows system font)
-Monospace diagnostic font: Consolas (Windows system font)
-No third-party font binaries are bundled.
