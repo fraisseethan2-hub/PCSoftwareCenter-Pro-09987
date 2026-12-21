@@ -1,3 +1,3 @@
-# README.md
+# Resources
 
-Software Center architectural boundary. This module is independently testable and must respect the documented dependency direction.
+Native icons, images, fonts, themes, localization and the Resources.rc compilation entry point.

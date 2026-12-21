@@ -1,3 +1,3 @@
-# assets
+# Assets
 
-Planned architectural module boundary. Implementation is incremental and must be covered by tests.
+Branding and documentation assets used by the desktop application and project documentation.

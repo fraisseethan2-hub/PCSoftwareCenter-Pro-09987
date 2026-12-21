@@ -1,1 +1,7 @@
-<?xml version="1.0" encoding="UTF-8"?><Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"><Package Name="Software Center" Manufacturer="Software Center" Version="1.0.0" UpgradeCode="D7B5D9C1-3D84-4F39-94B0-2B2C7E4B1021" Scope="perMachine"><MajorUpgrade DowngradeErrorMessage="A newer version is installed."/><MediaTemplate/><Feature Id="Main"><ComponentGroupRef Id="AppFiles"/></Feature></Package></Wix>
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Software Center" Manufacturer="Software Center" Version="1.0.0" UpgradeCode="D7B5D9C1-3D84-4F39-94B0-2B2C7E4B1021" Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="A newer version is already installed." />
+    <MediaTemplate />
+  </Package>
+</Wix>

@@ -1,3 +1,3 @@
-# Application
+# Application layer
 
-Software Center architectural boundary. This module is independently testable and must respect the documented dependency direction.
+Contains the process lifecycle, application entry point and composition root. It wires UI and services without embedding domain rules in window procedures.

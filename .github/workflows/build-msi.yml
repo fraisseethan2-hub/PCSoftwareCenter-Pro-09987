@@ -11,19 +11,33 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ilammy/msvc-dev-cmd@v1
-        with: {arch: x64}
+        with:
+          arch: x64
       - uses: lukka/get-cmake@latest
       - name: Install WiX
         run: dotnet tool install --global wix --version 5.0.2
+      - name: Validate architecture
+        shell: pwsh
+        run: ./scripts/validate.ps1
       - name: Configure
-        run: cmake -S . -B build -A x64 -DCMAKE_BUILD_TYPE=Release
+        run: cmake -S . -B build -A x64 -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
       - name: Build
         run: cmake --build build --config Release --parallel
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
       - name: Stage
         shell: pwsh
-        run: New-Item -ItemType Directory -Force staging; Copy-Item build/Release/SoftwareCenter.exe staging/
+        run: |
+          New-Item -ItemType Directory -Force staging | Out-Null
+          Copy-Item build/Release/SoftwareCenter.exe staging/
       - name: Package MSI
-        run: wix build installer/Product.wxs installer/Package.wxs installer/Directories.wxs -arch x64 -d PublishDir="$((Resolve-Path staging).Path)" -o SoftwareCenter-Setup-x64.msi
+        shell: pwsh
+        run: wix build installer/Product.wxs installer/Package.wxs installer/Directories.wxs installer/Features.wxs -arch x64 -d "PublishDir=$((Resolve-Path staging).Path)" -o SoftwareCenter-Setup-x64.msi
+      - name: Verify outputs
+        shell: pwsh
+        run: |
+          if (!(Test-Path staging/SoftwareCenter.exe)) { throw "EXE missing" }
+          if (!(Test-Path SoftwareCenter-Setup-x64.msi)) { throw "MSI missing" }
       - uses: actions/upload-artifact@v4
         with:
           name: SoftwareCenter-Windows-x64

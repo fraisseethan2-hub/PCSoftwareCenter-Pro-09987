@@ -1,3 +1,3 @@
-# README.md
+# Domain models
 
-Software Center architectural boundary. This module is independently testable and must respect the documented dependency direction.
+Typed data contracts for applications, versions, updates, packages, sources, history and reports. Models remain independent of Win32 presentation.

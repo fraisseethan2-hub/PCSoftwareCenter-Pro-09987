@@ -1,3 +1,3 @@
-# README.md
+# Services
 
-Software Center architectural boundary. This module is independently testable and must respect the documented dependency direction.
+Use-case orchestration for detection, version/update management, install/uninstall, catalog, package sources, downloads, security, reporting and notifications.
