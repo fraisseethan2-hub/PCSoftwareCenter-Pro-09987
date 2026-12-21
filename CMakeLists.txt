@@ -41,6 +41,23 @@ target_include_directories(SoftwareCenter PRIVATE src)
 target_compile_features(SoftwareCenter PRIVATE cxx_std_20)
 target_compile_definitions(SoftwareCenter PRIVATE UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN)
 target_link_libraries(SoftwareCenter PRIVATE SQLite::SQLite3 d2d1 dwrite dwmapi comctl32 advapi32 winhttp bcrypt)
+
+# vcpkg's x64-windows triplet supplies SQLite as a DLL. Copy it beside the
+# executable so both the build output and the installed application can run.
+find_file(SOFTWARE_CENTER_SQLITE_DLL
+    NAMES sqlite3.dll
+    PATHS "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/bin"
+    NO_DEFAULT_PATH
+)
+if(NOT SOFTWARE_CENTER_SQLITE_DLL)
+    message(FATAL_ERROR "sqlite3.dll was not found in the vcpkg triplet bin directory.")
+endif()
+add_custom_command(TARGET SoftwareCenter POST_BUILD
+    COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+        "${SOFTWARE_CENTER_SQLITE_DLL}"
+        "$<TARGET_FILE_DIR:SoftwareCenter>/sqlite3.dll"
+    VERBATIM
+)
 softwarecenter_apply_compiler_options(SoftwareCenter)
 
 include(CTest)
