@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.25)
+project(SoftwareCenter VERSION 1.0.0 LANGUAGES CXX)
+find_package(SQLite3 REQUIRED)
+add_executable(SoftwareCenter WIN32 src/main.cpp src/Application.cpp src/MainWindow.cpp src/RegistryScanner.cpp)
+target_compile_features(SoftwareCenter PRIVATE cxx_std_20)
+target_compile_definitions(SoftwareCenter PRIVATE UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN)
+target_link_libraries(SoftwareCenter PRIVATE SQLite::SQLite3 d2d1 dwrite dwmapi comctl32 advapi32)

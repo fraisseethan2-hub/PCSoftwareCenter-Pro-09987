@@ -1,5 +1,3 @@
 # Software Center
 
-Native Win32 software management center built with C++20, Direct2D, DirectWrite, SQLite and CMake. Windows compilation and MSI packaging are performed exclusively by GitHub Actions.
-
-See `docs/Architecture.md` and `docs/BuildInstructions.md`.
+Native Windows Win32 software-management project using C++20, CMake, Direct2D/DirectWrite system libraries and SQLite-ready build configuration. GitHub Actions on Windows is the sole release compilation and MSI packaging environment. The initial increment provides a native application shell and registry inventory scanner foundation; package install/update features are not yet exposed as operational functionality.
