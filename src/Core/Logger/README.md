@@ -1,3 +1,3 @@
 # Logger
 
-Software Center architectural boundary. This module is independently testable and must respect the documented dependency direction.
+Small diagnostic logger routed to the Windows debugger output. Production logging can later add rolling file persistence and structured fields.

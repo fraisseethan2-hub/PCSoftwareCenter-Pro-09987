@@ -3,6 +3,7 @@
 #include <windows.h>
 
 #include <array>
+#include <initializer_list>
 #include <string>
 #include <vector>
 
@@ -16,12 +17,12 @@ std::wstring readStringValue(HKEY key, const wchar_t* name) {
         return {};
     }
 
-    std::wstring value(bytes / sizeof(wchar_t), L'\\0');
+    std::wstring value(bytes / sizeof(wchar_t), L'\0');
     if (RegQueryValueExW(key, name, nullptr, &type,
         reinterpret_cast<BYTE*>(value.data()), &bytes) != ERROR_SUCCESS) {
         return {};
     }
-    while (!value.empty() && value.back() == L'\\0') {
+    while (!value.empty() && value.back() == L'\0') {
         value.pop_back();
     }
     return value;
@@ -76,8 +77,9 @@ void scanHive(HKEY hive, REGSAM view, const wchar_t* scope,
 std::vector<InstalledApplication> RegistryApplicationDetector::scan() const {
     std::vector<InstalledApplication> results;
     for (HKEY hive : {HKEY_LOCAL_MACHINE, HKEY_CURRENT_USER}) {
-        scanHive(hive, KEY_WOW64_64KEY, L"Machine/User (64-bit)", results);
-        scanHive(hive, KEY_WOW64_32KEY, L"Machine/User (32-bit)", results);
+        const wchar_t* scope = hive == HKEY_LOCAL_MACHINE ? L"Machine" : L"User";
+        scanHive(hive, KEY_WOW64_64KEY, scope, results);
+        scanHive(hive, KEY_WOW64_32KEY, scope, results);
     }
     return results;
 }

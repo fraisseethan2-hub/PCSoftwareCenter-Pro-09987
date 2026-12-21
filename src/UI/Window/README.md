@@ -1,3 +1,3 @@
-# Window
+# Window layer
 
-Native Win32 page/component boundary. Presentation is separated from service orchestration and domain data.
+Contains the native Win32 MainWindow implementation and window message routing.

@@ -9,6 +9,7 @@ add_executable(SoftwareCenter WIN32
     src/main.cpp
     src/Application/Application.cpp
     src/Application/ApplicationContext.cpp
+    src/Core/Logger/Logger.cpp
     src/UI/Window/MainWindow.cpp
     src/Services/ApplicationDetection/RegistryApplicationDetector.cpp
 )

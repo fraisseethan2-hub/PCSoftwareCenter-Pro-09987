@@ -1,3 +1,3 @@
-# ApplicationDetection
+# Application detection
 
-Software Center architectural module boundary. Keep this layer independently testable and separate from UI implementation.
+RegistryApplicationDetector inventories uninstall registrations from per-user and machine hives in both 32-bit and 64-bit registry views.
