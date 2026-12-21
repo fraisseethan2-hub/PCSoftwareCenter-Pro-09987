@@ -1,2 +1,5 @@
-#include "Application.h"
-int WINAPI wWinMain(HINSTANCE h,HINSTANCE,PWSTR,int n){return softwarecenter::Application(h).run(n);}
+#include "Application/Application.h"
+
+int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int showCommand) {
+    return softwarecenter::Application(instance).run(showCommand);
+}
