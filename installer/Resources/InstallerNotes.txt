@@ -1,0 +1,2 @@
+Installer resource directory.
+The WiX package currently installs the generated native SoftwareCenter.exe.
