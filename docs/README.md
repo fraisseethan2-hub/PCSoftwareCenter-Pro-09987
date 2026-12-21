@@ -1,3 +1,3 @@
 # docs
 
-Planned architectural module boundary. Implementation is incremental and must be covered by tests.
+Software Center architectural module boundary. Responsibilities and implementation are documented and evolved independently.
