@@ -10,7 +10,7 @@ $required = @(
  'src/Services/Reporting/InventoryReporter.cpp','src/Services/Security/PackageIntegrity.cpp',
  'src/Services/Notifications/NotificationService.cpp','src/UI/Navigation/NavigationController.cpp',
  'src/UI/Controls/ControlFactory.cpp','src/UI/Components/ApplicationCard.cpp','src/UI/Dialogs/DialogService.cpp',
- 'src/UI/Themes/ThemeManager.cpp','src/UI/Pages/PageRegistry.cpp','src/Resources/Resources.rc',
+ 'src/UI/Themes/ThemeManager.cpp','src/UI/Pages/PageRegistry.cpp','src/Resources/Resources.rc.in','src/Resources/Icons/app.ico',
  'tests/IntegrationTests/DatabaseSmokeTests.cpp'
 )
 foreach ($path in $required) { if (!(Test-Path $path)) { throw "Missing implementation: $path" } }
