@@ -4,8 +4,17 @@ include(cmake/Version.cmake)
 include(cmake/CompilerOptions.cmake)
 include(cmake/Dependencies.cmake)
 
+# Generate the resource script with an absolute icon path. RC resolves resource
+# file references from the build directory, not reliably from the .rc location.
+set(SOFTWARE_CENTER_ICON "${CMAKE_CURRENT_SOURCE_DIR}/src/Resources/Icons/app.ico")
+configure_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/Resources/Resources.rc.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/Resources.rc"
+    @ONLY
+)
+
 set(SOFTWARE_CENTER_SOURCES
-    src/main.cpp src/Resources/Resources.rc
+    src/main.cpp "${CMAKE_CURRENT_BINARY_DIR}/Resources.rc"
     src/Application/Application.cpp src/Application/ApplicationContext.cpp
     src/Core/Logger/Logger.cpp src/Core/Configuration/ConfigurationManager.cpp
     src/Core/Database/DatabaseManager.cpp src/Core/System/SystemInformation.cpp
